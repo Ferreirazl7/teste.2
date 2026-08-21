@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Roupas Masculinas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO E NAVEGAÇÃO -->
+    <header>
+        <h1>Ferreira Menswear</h1>
+        <nav>
+            <a href="#produtos">Produtos</a>
+            <a href="#carrinho">Carrinho (<span id="cart-count">0</span>)</a>
+            <a href="#contato">Contato</a>
+            <a href="https://www.instagram.com/Ferreirazl010" target="_blank">Instagram</a>
+            <a href="https://wa.me/5546988024995" target="_blank">WhatsApp</a>
+        </nav>
+    </header>
+
+    <!-- BANNER DE LOCALIZAÇÃO -->
+    <section class="info-bar">
+        📍 <strong>Endereço:</strong> Rua Belterra, 291 - Santo Amaro, SP
+    </section>
+
+    <!-- PRODUTOS -->
+    <main id="produtos" class="container">
+        <h2>Nossa Coleção</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="img/camisa-preta.jpg" alt="Camisa Preta" onerror="this.src='https://via.placeholder.com/250x250?text=Camisa+Preta'">
+                <h3>Camisa Preta Básica</h3>
+                <p class="price">R$ 1,00</p>
+                <button onclick="adicionarAoCarrinho('Camisa Preta Básica', 1.00)">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- CARRINHO DE COMPRAS E PIX -->
+    <section id="carrinho" class="container card">
+        <h2>Seu Carrinho</h2>
+        <ul id="cart-items">
+            <li class="empty-cart">O carrinho está vazio.</li>
+        </ul>
+
+        <div class="coupon-section">
+            <input type="text" id="coupon-code" placeholder="Cupom de desconto">
+            <button onclick="aplicarCupom()">Aplicar Cupom</button>
+            <p id="coupon-message"></p>
+        </div>
+
+        <div class="total-section">
+            <p>Subtotal: R$ <span id="subtotal-price">0.00</span></p>
+            <p>Desconto: R$ <span id="discount-price">0.00</span></p>
+            <h3>Total: R$ <span id="total-price">0.00</span></h3>
+        </div>
+
+        <button id="btn-pay" onclick="gerarPix()" disabled>Pagar com PIX</button>
+
+        <!-- ÁREA DO QR CODE PIX -->
+        <div id="pix-area" class="hidden">
+            <h3>Pagamento via PIX</h3>
+            <p>Escaneie o QR Code ou copie a chave para pagar:</p>
+            <div id="qrcode"></div>
+            <p><strong>Chave PIX (Telefone):</strong> <span id="pix-key">46 988306624</span></p>
+            <button onclick="copiarPix()">Copiar Chave PIX</button>
+        </div>
+    </section>
+
+    <!-- CONTATO / FORMULÁRIO -->
+    <section id="contato" class="container card">
+        <h2>Fale Conosco</h2>
+        <p>Envie uma mensagem diretamente para nosso e-mail:</p>
+        
+        <!-- Usa o Formspree para enviar diretamente ao seu Gmail sem backend -->
+        <form action="https://formspree.io/f/pereiraferreiravitorgabriel@gmail.com" method="POST">
+            <input type="text" name="nome" placeholder="Seu Nome" required>
+            <input type="email" name="email" placeholder="Seu E-mail" required>
+            <textarea name="mensagem" rows="4" placeholder="Sua Mensagem..." required></textarea>
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Ferreira Menswear &copy; 2026 - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- BIBLIOTECA PARA GERAR QR CODE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
